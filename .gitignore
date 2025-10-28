@@ -55,3 +55,6 @@ generated-test-sources/
 # Dependencies
 node_modules/
 
+# Dapr installer bundles (large files)
+d3e-installer-bundle/
+

@@ -19,7 +19,7 @@ And one subscriber:
 
 ## Initialize Dapr on your local desktop:
 
-1. Download and unzip the correct Dapr bundle for your desktop architecture from the [./d3e-installer-bundle](./d3e-installer-bundle/) folder.
+1. Download and unzip the correct Dapr D3e bundle for your desktop architecture that was sent over by Diagrid team:
   - daprbundle_linux_arm64.tar.gz
   - daprbundle_linux_amd64.tar.gz
   - daprbundle_windows_amd64.zip
@@ -48,7 +48,9 @@ And one subscriber:
 {"daprd": "1.14.5-d3e.2", "dashboard": "0.15.0", "cli": "1.14.1", "daprBinarySubDir": "dist", "dockerImageSubDir": "docker", "daprImageName": "public.ecr.aws/diagrid/d3e/dapr:1.14.5-d3e.2", "daprImageFileName": "public.ecr.aws-diagrid-d3e-dapr-1.14.5-d3e.2.tar.gz"}
 ```
 
-4. Test your Dapr installation is correct by running the following locally:
+4. Test your Dapr installation is correct by running the sample application using a local Kafka broker without authentication. 
+
+Start by spinning up a local Kafka broker:
 ```
 # Spin up a kafka container
 docker run -d -p 9092:9092 --name broker apache/kafka:latest
