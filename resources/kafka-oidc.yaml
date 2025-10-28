@@ -1,0 +1,28 @@
+# apiVersion: dapr.io/v1alpha1
+# kind: Component
+# metadata:
+#   name: orderpubsub
+# spec:
+#   type: pubsub.kafka
+#   version: v1
+#   metadata:
+#   - name: brokers # Required. Kafka broker connection setting
+#     value: "localhost:9092"
+#   - name: authType # Required.
+#     value: "oidc_private_key_jwt"
+#   - oidcTokenEndpoint: # Full URL to an OAuth2 identity provider access token endpoint. Required when `authType` is set to `oidc` or `oidc_private_key_jwt`, "https://identity.example.com/v1/token" 
+#     value: "https://identity.example.com/v1/token" 
+#   - name: oidcClientID # The OAuth2 client ID that has been provisioned in the identity provider. Required when `authType` is set to `oidc` or `oidc_private_key_jwt` 
+#     value: "dapr-myapp"
+#   - name: oidcClientAssertionKey # The OAuth2 client assertion key used for authentication. Required when `authType` is set to `oidc_private_key_jwt`.
+#     value: "-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----"`
+#   - oidcClientAssertionCert: # The OAuth2 client assertion certificate used for authentication. Required when `authType` is set to `oidc_private_key_jwt`. Can be `secretKeyRef` to use a secret reference
+#     value: "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----"
+#   - oidcScopes: # Comma-delimited list of OAuth2/OIDC scopes to request with the access token. Recommended when `authType` is set to `oidc` or `oidc_private_key_jwt`
+#     value: "openid,kafka-prod"
+#   - oidcResource: # The OAuth2 resource to request with the access token. Recommended when `authType` is set to `oidc_private_key_jwt
+#     value: "api://kafka"
+#   - oidcAudience: # The OAuth2 audience to request with the access token. Recommended when `authType` is set to `oidc_private_key_jwt`
+#     value: "http://<idp-host>/realms/local"
+#   - name: caCert # Certificate authority certificate, required for using TLS.
+#     value: "-----BEGIN CERTIFICATE-----\n<base64-encoded DER>\n-----END CERTIFICATE-----"
